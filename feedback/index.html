@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+	<head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" type="text/css" href="../style.css">
+		<meta charset="UTF-8">
+		<title>Обратная связь</title>
+	</head>
+	<body background="../fon.jpg">
+		<input type="checkbox" id="nav-toggle" class="nav-toggle">
+		<label for="nav-toggle" class="nav-toggle-label">
+ 		 <span></span>
+		</label>
+
+		<nav class="sidebar">
+  		<ul>
+    			<li><a href="../index.html">Главная</a></li>
+    			<li><a href="../about/index.html">О проекте</a></li>
+    			<li><a href="../stat/index.html">Статьи</a></li>
+    			<li><a href="../polres/index.html">Полезные ресурсы</a></li>
+			    <li><a href="../feedback/index.html">Обратная связь</a></li>
+  		</ul>
+		</nav>
+        <label for="nav-toggle" class="sidebar-overlay"></label>
+
+        <nav class="top-menu">
+        <ul>
+            <li><img src="../logo.svg" class="logo" alt="logo" height="30px"></li>
+            <li><a href="../index.html">Главная</a></li>
+            <li><a href="../about/index.html">О проекте</a></li>
+            <li><a href="../stat/index.html">Статьи</a></li>
+            <li><a href="../polres/index.html">Полезные ресурсы</a></li>
+            <li><a href="../feedback/index.html">Обратная связь</a></li>
+        </nav>
+
+        <h1 class="h">Обратная связь</h1>
+
+        <div class="cont">
+            <p>На этой странице можно заполнить форму связи с профессиональным психологом</p>
+
+            <div class="feedback-form-block">
+                <form id="callbackFormEmbed">
+                    <div class="name-row">
+                        <div class="form-row">
+                            <label>Фамилия </label>
+                            <input type="text" id="surname" name="surname" placeholder="Иванов" autocomplete="family-name">
+                        </div>
+                        <div class="form-row">
+                            <label>Имя <span class="optional-badge">обязательное поле</span></label>
+                            <input type="text" id="name" name="name" placeholder="Пётр" required autocomplete="given-name">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Электронная почта </label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email">
+                    </div>
+
+                    <div class="form-row">
+                        <label>Номер телефона <span class="optional-badge">обязательное поле</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required autocomplete="tel">
+                    </div>
+
+                    <div class="form-row">
+                        <label>Текст обращения </label>
+                        <textarea id="message" name="message" placeholder="Опишите вашу проблему"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Отправить заявку</button>
+
+                </form>
+                
+            </div>
+        </div>        
+        <div style=" 
+        flex: 1;
+        min-height: 20vh;
+        "></div>
+
+	<footer>
+	    <div class="footer-bottom">
+            <p>&copy; 2026 Ибрагимов Илья. Сайт создан в рамках курсовой работы.</p>
+        </div>
+	</footer>
+	</body>
+</html>
+
+<script>
+    (function() {
+        const RECIPIENT_EMAIL = "feedback@company.com";
+        
+        const targetSpan = document.getElementById("targetEmailDisplayEmbed");
+        if (targetSpan) {
+            targetSpan.textContent = RECIPIENT_EMAIL;
+        }
+        
+        function buildMailToLink() {
+            const surnameElem = document.getElementById('surname');
+            const nameElem = document.getElementById('name');
+            const emailElem = document.getElementById('email');
+            const phoneElem = document.getElementById('phone');
+            const messageElem = document.getElementById('message');
+            
+            let surname = surnameElem ? surnameElem.value.trim() : '';
+            let name = nameElem ? nameElem.value.trim() : '';
+            let clientEmail = emailElem ? emailElem.value.trim() : '';
+            let phone = phoneElem ? phoneElem.value.trim() : '';
+            let messageText = messageElem ? messageElem.value.trim() : '';
+            
+            // Обязательные поля: Имя и номер телефона
+            if (!name) {
+                alert('Пожалуйста, заполните поле "Имя".');
+                nameElem?.focus();
+                return null;
+            }
+            if (!phone) {
+                alert('Введите номер телефона для связи.');
+                phoneElem?.focus();
+                return null;
+            }
+            
+            const subjectText = "Обращение";
+            
+            let bodyContent = "";
+            bodyContent += `Имя: ${name}\n`;
+            if (surname) bodyContent += `Фамилия: ${surname}\n`;
+            if (clientEmail) bodyContent += `Электронная почта: ${clientEmail}\n`;
+            bodyContent += `Номер телефона: ${phone}\n`;
+            if (messageText) {
+                bodyContent += `\n--- Текст обращения ---\n`;
+                bodyContent += `${messageText}\n`;
+            }
+            bodyContent += `\n---\nДата отправки: ${new Date().toLocaleString('ru-RU')}`;
+            
+            const encodedSubject = encodeURIComponent(subjectText);
+            const encodedBody = encodeURIComponent(bodyContent).replace(/\n/g, '%0A');
+            
+            const mailtoLink = `mailto:${RECIPIENT_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+            return mailtoLink;
+        }
+        
+        const form = document.getElementById('callbackFormEmbed');
+        
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const mailLink = buildMailToLink();
+            if (!mailLink) return;
+            
+            window.location.href = mailLink;
+            
+            alert("Почтовое приложение будет открыто. Проверьте данные и нажмите «Отправить» в вашем почтовом клиенте.");
+        });
+    })();
+</script>
